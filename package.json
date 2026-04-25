@@ -1,0 +1,26 @@
+{
+  
+  "name": "diplo-javascript-tp3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+"scripts": {
+  "build": "tsc",
+  "start": "node dist/index.js"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luchiok/diplo-Javascript-TP3.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/luchiok/diplo-Javascript-TP3/issues"
+  },
+  "homepage": "https://github.com/luchiok/diplo-Javascript-TP3#readme",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
