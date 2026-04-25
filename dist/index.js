@@ -1,84 +1,56 @@
 "use strict";
 // ==============================
-// Definición de tipos (interface)
+// Definición del tipo Estudiante
 // ==============================
 // ==============================
-// Variable GLOBAL (scope global)
+// Lista de estudiantes
 // ==============================
-const tiendaNombre = "Mi Tienda Online";
-// ==============================
-// Lista de productos (inmutable)
-// ==============================
-const productos = [
-    { nombre: "Laptop", categoria: "Electrónica", precio: 1200 },
-    { nombre: "Mouse", categoria: "Electrónica", precio: 25 },
-    { nombre: "Teclado", categoria: "Electrónica", precio: 50 },
-    { nombre: "Silla", categoria: "Muebles", precio: 300 },
-    { nombre: "Mesa", categoria: "Muebles", precio: 450 }
+const estudiantes = [
+    { nombre: "Juan", edad: 20, curso: "Programación", calificacion: 8 },
+    { nombre: "Ana", edad: 22, curso: "Programación", calificacion: 6 },
+    { nombre: "Pedro", edad: 19, curso: "Programación", calificacion: 4 },
+    { nombre: "Lucía", edad: 21, curso: "Programación", calificacion: 9 }
 ];
 // ==============================
-// Función para calcular promedio
+// Calcular promedio de notas
 // ==============================
-function calcularPrecioPromedio(lista) {
-    const suma = lista.reduce((acc, producto) => acc + producto.precio, 0);
+function calcularPromedio(lista) {
+    const suma = lista.reduce((acc, est) => acc + est.calificacion, 0);
     return suma / lista.length;
 }
 // ==============================
-// Filtrar por categoría
+// Obtener estudiantes aprobados
 // ==============================
-function filtrarPorCategoria(lista, categoria) {
-    return lista.filter(producto => producto.categoria === categoria);
+function obtenerAprobados(lista) {
+    return lista.filter(est => est.calificacion >= 6);
 }
 // ==============================
-// Filtrar por rango de precios
+// Mostrar estudiantes en consola
 // ==============================
-function filtrarPorPrecio(lista, min, max) {
-    return lista.filter(producto => producto.precio >= min && producto.precio <= max);
-}
-// ==============================
-// Función flecha (transformación)
-// ==============================
-const aplicarDescuento = (lista, descuento) => {
-    return lista.map(producto => (Object.assign(Object.assign({}, producto), { precio: producto.precio - (producto.precio * descuento) })));
-};
-// ==============================
-// Mostrar productos en consola
-// ==============================
-function mostrarProductos(lista) {
-    console.log(`\n📦 Productos en ${tiendaNombre}:\n`);
-    lista.forEach(producto => {
-        console.log(`- ${producto.nombre} | ${producto.categoria} | $${producto.precio}`);
+function mostrarEstudiantes(lista) {
+    lista.forEach(est => {
+        console.log(`${est.nombre} | Edad: ${est.edad} | Nota: ${est.calificacion}`);
     });
 }
 // ==============================
-// Ejemplo de scope (local vs global)
+// Ejemplo de inferencia de tipos
 // ==============================
-function ejemploScope() {
-    const mensajeLocal = "Soy una variable LOCAL";
-    console.log(mensajeLocal);
-    // Accede a la variable global
-    console.log(`Tienda: ${tiendaNombre}`);
-}
+let mensaje = "Listado de estudiantes"; // TypeScript infiere que es string
+console.log("\n" + mensaje);
 // ==============================
-// Aplicacion  principal
+// Ejemplo de error de tipos (comentado)
 // ==============================
-// Mostrar todos los productos
-mostrarProductos(productos);
-// Calcular promedio
-const promedio = calcularPrecioPromedio(productos);
-console.log(`\n💰 Precio promedio: $${promedio}`);
-// Filtrar por categoría
-const electronica = filtrarPorCategoria(productos, "Electrónica");
-console.log("\n🔎 Productos de Electrónica:");
-mostrarProductos(electronica);
-// Filtrar por preccio
-const baratos = filtrarPorPrecio(productos, 0, 100);
-console.log("\n💸 Productos baratos:");
-mostrarProductos(baratos);
-// Aplico el descuento
-const conDescuento = aplicarDescuento(productos, 0.1);
-console.log("\n🏷️ Productos con 10% de descuento:");
-mostrarProductos(conDescuento);
-// Demostración de scope
-console.log("\n🧠 Ejemplo de scope:");
-ejemploScope();
+// estudiantes[0].edad = "veinte"; 
+// ❌ Error: TypeScript no permite asignar string a number
+// ==============================
+// Programa principal
+// ==============================
+console.log("\n📚 Todos los estudiantes:");
+mostrarEstudiantes(estudiantes);
+// Promedio
+const promedio = calcularPromedio(estudiantes);
+console.log(`\n📊 Promedio de notas: ${promedio}`);
+// Aprobados
+const aprobados = obtenerAprobados(estudiantes);
+console.log("\n✅ Estudiantes aprobados:");
+mostrarEstudiantes(aprobados);
